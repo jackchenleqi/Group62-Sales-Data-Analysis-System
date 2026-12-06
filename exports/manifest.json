@@ -1,0 +1,23 @@
+{
+  "source": "mysql",
+  "exported_at_utc": "2026-12-06T14:16:59.322500+00:00",
+  "sales_definition": "Order value, not recognized revenue or cash received",
+  "reports": {
+    "Overall sales": "overall_sales.csv",
+    "Monthly sales": "monthly_sales.csv",
+    "Sales by country": "sales_by_country.csv",
+    "Sales by industry": "sales_by_industry.csv",
+    "Sales by employee (including zero orders)": "sales_by_employee_including_zero_orders.csv",
+    "Employees with no recorded orders": "employees_with_no_recorded_orders.csv",
+    "Sales by office": "sales_by_office.csv",
+    "Sales by branch": "sales_by_branch.csv",
+    "Opportunity values": "opportunity_values.csv",
+    "Opportunity values by customer country": "opportunity_values_by_customer_country.csv",
+    "Quotation conversion and value ratio (different measures)": "quotation_conversion_and_value_ratio_different_measures.csv",
+    "Customers by industry and type": "customers_by_industry_and_type.csv",
+    "Customers by industry": "customers_by_industry.csv",
+    "Customers by business type": "customers_by_business_type.csv",
+    "Customers by country": "customers_by_country.csv",
+    "Delivery status coverage (not quantity fulfillment)": "delivery_status_coverage_not_quantity_fulfillment.csv"
+  }
+}
