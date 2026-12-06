@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and private local files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+exports/
+.snapshot-*/
+.snapshot-recovery-*/
+*backup*/
+*.log
+*.xlsx
+*.xls
+*.csv
+*.sql
