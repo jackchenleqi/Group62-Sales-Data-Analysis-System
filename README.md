@@ -1,6 +1,6 @@
-# Sales-Data-Analysis-System
+# Group 62 — Sales Data Analysis System
 
-A sales data analysis and reporting system for OEM and distribution-based businesses.
+A Group 62 software engineering project: a sales data analysis and reporting system for OEM and distribution-based businesses.
 The included database records and CSV reports are **fictional course sample data**, not actual business transactions. Company names appearing in examples do not imply real transactions.
 
 ## Quick start: view charts without MySQL
@@ -8,8 +8,8 @@ The included database records and CSV reports are **fictional course sample data
 Python 3.10+ is required. Clone or download this repository, then run from its root:
 
 ```sh
-git clone https://github.com/jackchenleqi/Sales-Data-Analysis-System.git
-cd Sales-Data-Analysis-System
+git clone https://github.com/jackchenleqi/Group62-Sales-Data-Analysis-System.git
+cd Group62-Sales-Data-Analysis-System
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
