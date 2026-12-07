@@ -240,3 +240,10 @@ exports/
 *.xls
 *.csv
 *.sql
+
+# Approved fictional coursework fixtures
+!exports/
+!exports/*.csv
+!exports/manifest.json
+!database/01_schema_and_sample_data.sql
+!database/02_reader_account.sql
