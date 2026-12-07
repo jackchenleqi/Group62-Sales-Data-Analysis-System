@@ -3,7 +3,21 @@
 A Group 62 software engineering project: a sales data analysis and reporting system for OEM and distribution-based businesses.
 The included database records and CSV reports are **fictional course sample data**, not actual business transactions. Company names appearing in examples do not imply real transactions.
 
-## Quick start: view the sample reports without MySQL
+## Start here: choose a mode and your operating system
+
+| What you want to do | Where to start |
+| --- | --- |
+| **Offline mode:** view the included CSV reports without connecting to MySQL | Follow [Part 1: offline reports](#part-1-offline-mode--view-the-included-csv-reports). No database installation or password is needed. |
+| **MySQL mode:** fetch current database data and regenerate the CSV reports | Complete the app setup in Part 1, then follow [Part 2: MySQL setup and live refresh](#part-2-mysql-mode--optional-database-setup-and-live-refresh). A running database and your own database login are required. |
+
+**First time running the app?** Start with [Step 1: download the project](#1-download-and-extract-the-project), then follow only the instructions for your operating system:
+
+- **Windows:** [Step 2A — Command Prompt (CMD)](#2a-windows--command-prompt-cmd).
+- **Mac:** skip Windows Step 2A and go to [Step 2B — macOS Terminal](#2b-macos--terminal).
+
+Both paths continue at [Step 3: open the reports](#3-open-and-check-the-reports). Already installed it? Go straight to [Step 4: run it again](#4-run-it-again-later).
+
+## Part 1: Offline mode — view the included CSV reports
 
 The repository includes the sample CSV reports. You do **not** need MySQL, a database password, GitHub Desktop or Git to view them. You need Python 3.10+ and an internet connection for the first dependency installation. After setup, the included reports can be viewed offline.
 
@@ -116,7 +130,7 @@ python -m streamlit run UI.py --server.address localhost
 
 If you download a new copy into a different folder, repeat the first-time installation there. If `UI.py` or `requirements.txt` cannot be found, check your current folder. If `streamlit` is missing, activate the environment and rerun the dependency installation command.
 
-## Optional: install MySQL and test live refresh
+## Part 2: MySQL mode — optional database setup and live refresh
 
 Use MySQL 8.0.18+ (not MariaDB), running locally. Use a **fresh instance without an existing SalesDataPool database or salespool roles**. These scripts are for initial installation, not upgrading a working database. The schema script does not drop the database: it deliberately fails if it already exists. Stop on errors; do not use `--force`. DDL can leave a partial installation after a failure.
 
