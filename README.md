@@ -3,22 +3,118 @@
 A Group 62 software engineering project: a sales data analysis and reporting system for OEM and distribution-based businesses.
 The included database records and CSV reports are **fictional course sample data**, not actual business transactions. Company names appearing in examples do not imply real transactions.
 
-## Quick start: view charts without MySQL
+## Quick start: view the sample reports without MySQL
 
-Python 3.10+ is required. Clone or download this repository, then run from its root:
+The repository includes the sample CSV reports. You do **not** need MySQL, a database password, GitHub Desktop or Git to view them. You need Python 3.10+ and an internet connection for the first dependency installation. After setup, the included reports can be viewed offline.
 
-```sh
-git clone https://github.com/jackchenleqi/Group62-Sales-Data-Analysis-System.git
-cd Group62-Sales-Data-Analysis-System
-python3 -m venv .venv
-source .venv/bin/activate
+### 1. Download and extract the project
+
+Choose **one** download method:
+
+- **Browser (simplest):** open [this repository](https://github.com/jackchenleqi/Group62-Sales-Data-Analysis-System), click **Code → Download ZIP**, then extract the ZIP completely. Do not run the app inside the ZIP. The extracted folder is usually named `Group62-Sales-Data-Analysis-System-main`.
+- **GitHub Desktop:** clone the repository, then choose **Repository → Show in Explorer** (Windows) or **Show in Finder** (macOS) to locate it. If you already downloaded it this way, do not download it again.
+- **Git users:** run `git clone https://github.com/jackchenleqi/Group62-Sales-Data-Analysis-System.git`. The cloned folder is normally named `Group62-Sales-Data-Analysis-System` (without `-main`).
+
+Open the project folder and check that it directly contains `UI.py`, `SE.py`, `requirements.txt` and the `exports` folder. This is the folder you must use below; it is sometimes one level inside the extracted download folder.
+
+### 2A. Windows — Command Prompt (CMD)
+
+These instructions use **Command Prompt**, not PowerShell and not the Python `>>>` window. Enter commands one line at a time and press Enter after each line. Wait for each command to finish before continuing.
+
+**Open CMD in the project folder:** in File Explorer, open the folder containing `UI.py`, click its address bar, type `cmd`, and press Enter. Command Prompt opens at that folder automatically.
+
+Alternatively, open Command Prompt from the Start menu and use the following command, replacing the example path with your actual project folder. Keep the quotation marks; `/d` also switches drives:
+
+```bat
+cd /d "C:\Users\YourName\Downloads\Group62-Sales-Data-Analysis-System-main"
+```
+
+Confirm that you are in the right folder:
+
+```bat
+dir UI.py requirements.txt
+```
+
+**Check Python:**
+
+```bat
+py --version
+```
+
+It must report Python 3.10 or newer. If `py` is not recognized, try `python --version`; if that works, use `python` instead of `py` in the next command. If neither works, install Python from [python.org](https://www.python.org/downloads/), enable the PATH option if offered, then reopen CMD in the project folder. Do not enter the remaining commands until Python is available.
+
+**First-time installation (once per downloaded project folder):**
+
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
 python -m pip install -r requirements.txt
+```
+
+The prompt should show `(.venv)` after activation. Installing packages may take several minutes. If a command reports an error, resolve it before continuing.
+
+**Start the dashboard:**
+
+```bat
 python -m streamlit run UI.py --server.address localhost
 ```
 
-Windows: use `py -m venv .venv` and `.venv\Scripts\activate` instead of the first two Python environment commands. Open the local URL printed by Streamlit (usually http://localhost:8501).
+### 2B. macOS — Terminal
 
-The included `exports/` snapshot displays all four analysis categories immediately. No MySQL installation or password is needed for this mode. Switch analysis categories, currency and Top N, or click **Reload exported CSVs**. These actions never query MySQL.
+Open Terminal. Type `cd ` (including the space), drag the project folder from Finder into Terminal, then press Return. Alternatively, use this command if you extracted the ZIP into Downloads:
+
+```sh
+cd "$HOME/Downloads/Group62-Sales-Data-Analysis-System-main"
+```
+
+If you used GitHub Desktop or Git, use its actual local folder instead; the folder name may not include `-main`. Check that you are in the correct folder and have Python 3.10+:
+
+```sh
+ls UI.py requirements.txt
+python3 --version
+```
+
+**First-time installation (once per downloaded project folder):**
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+**Start the dashboard:**
+
+```sh
+python -m streamlit run UI.py --server.address localhost
+```
+
+### 3. Open and check the reports
+
+Your browser may open automatically. Otherwise, open the **Local URL** printed in CMD/Terminal, usually [http://localhost:8501](http://localhost:8501). Leave CMD/Terminal running while using the dashboard. This is a local application; GitHub itself does not run the dashboard.
+
+Check the four analysis categories and try the currency/Top N controls. **Reload exported CSVs** rereads the included local reports and does not require a database connection. **Refresh from MySQL** is a separate, optional feature that requires the database setup below.
+
+To stop the dashboard, return to CMD/Terminal and press **Ctrl+C**.
+
+### 4. Run it again later
+
+You do not need to download the project, recreate `.venv`, or reinstall packages every time. Open CMD/Terminal in the same project folder, activate its environment, and start the app:
+
+**Windows CMD:**
+
+```bat
+.venv\Scripts\activate.bat
+python -m streamlit run UI.py --server.address localhost
+```
+
+**macOS Terminal:**
+
+```sh
+source .venv/bin/activate
+python -m streamlit run UI.py --server.address localhost
+```
+
+If you download a new copy into a different folder, repeat the first-time installation there. If `UI.py` or `requirements.txt` cannot be found, check your current folder. If `streamlit` is missing, activate the environment and rerun the dependency installation command.
 
 ## Optional: install MySQL and test live refresh
 
